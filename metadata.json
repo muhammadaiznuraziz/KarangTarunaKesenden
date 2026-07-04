@@ -1,0 +1,6 @@
+{
+  "name": "NusaKarya",
+  "description": "Platform digital resmi NusaKarya - Organisasi modern kepemudaan dan kemasyarakatan yang berfokus pada kolaborasi, inovasi sosial, dan aksi nyata berkelanjutan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

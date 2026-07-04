@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Custom Modern Animation Delays */
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-aurora: aurora 60s linear infinite;
+  --animate-spotlight: spotlight 2s ease .75s 1 normal forwards;
+
+  /* Custom Palette mapped from User Image */
+  --color-sky-50: #FAF8F5; /* Block 1: Soft Ivory / Off-white */
+  --color-sky-100: #FFF5E6; /* Block 2: Warm light cream / beige */
+  --color-sky-200: #FFE5C4; /* Block 3: Apricot / Warm Peach */
+  --color-sky-300: #FFD4A1;
+  --color-sky-400: #FF7088;
+  --color-sky-500: #EF2545; /* Block 4: Crimson / Cherry Red */
+  --color-sky-600: #D61F3D;
+  --color-sky-700: #A31127;
+  --color-sky-800: #7A0C1D;
+  --color-sky-900: #4F0813;
+  --color-sky-950: #1C0307;
+
+  /* Let's map Slate-50, Slate-100, Slate-200 to give the whole app a warm cozy cream background in light mode */
+  --color-slate-50: #FAF8F5; /* Block 1: Soft Ivory / Off-white */
+  --color-slate-100: #FFF5E6; /* Block 2: Warm light cream / beige */
+  --color-slate-200: #FFE5C4; /* Block 3: Apricot / Warm Peach */
+
+  /* Map indigo, pink, and violet-500 gradients to Crimson Red and Apricot so gradients look incredible */
+  --color-indigo-500: #EF2545;
+  --color-indigo-600: #D61F3D;
+  --color-pink-500: #FFE5C4;
+}
+
+/* Custom Utilities & Global Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* Custom Scrollbar for Vercel/Linear Look */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+  }
+  .light ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 99px;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .light ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Custom Keyframes */
+@keyframes aurora {
+  from {
+    background-position: 50% 50%, 50% 50%;
+  }
+  to {
+    background-position: 350% 50%, 350% 50%;
+  }
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%,-40%) scale(1);
+  }
+}
+
+/* Custom Card & Text Effects */
+.glass-panel {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Spotlight glow background effect */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  top: var(--mouse-y, 0);
+  left: var(--mouse-x, 0);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* Marquee track animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-loop {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee-loop:hover {
+  animation-play-state: paused;
+}
